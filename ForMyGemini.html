@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Gemini</title>
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --accent: #007aff;
+            --text: #1d1d1f;
+            --subtext: #48484a;
+            --outline: #e5e5ea;
+            --shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .fullscreen-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        header {
+            padding: 20px;
+            background: var(--card);
+            border-bottom: 1px solid var(--outline);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            text-align: center;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.5px;
+        }
+
+        .content {
+            flex: 1;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .note-card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--outline);
+            box-shadow: 0 4px 6px var(--shadow);
+            transition: transform 0.1s ease, background-color 0.1s ease;
+        }
+
+        .note-card:active {
+            transform: scale(0.98);
+            background-color: #fafafa;
+        }
+
+        .note-title {
+            display: block;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .note-body {
+            color: var(--subtext);
+            font-size: 14px;
+        }
+
+        .scroll-area {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Responsive Grid for Tablets/Desktops */
+        @media (min-width: 600px) {
+            .content {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 900px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="fullscreen-wrapper scroll-area">
+    <header>
+        <h1>For Gemini</h1>
+    </header>
+
+    <main class="content">
+        <div class="note-card">
+            <span class="note-title">Viewport Meta Tag</span>
+            <p class="note-body">Always include a viewport meta tag with width=device-width and initial-scale=1.0. This ensures the browser renders the width of the page to the screen width of the Android device, preventing the site from looking like a tiny desktop version.</p>
+        </div>
+
+        <div class="note-card">
+            <span class="note-title">Touch Target Size</span>
+            <p class="note-body">Ensure all interactive elements like buttons and links have a minimum height and width of 48px. This follows accessibility standards to prevent "fat-finger" errors where a user accidentally clicks the wrong button.</p>
+        </div>
+
+        <div class="note-card">
+            <span class="note-title">CSS Flexbox and Grid</span>
+            <p class="note-body">Use Flexbox and CSS Grid for layouts instead of fixed widths or floats. This allows the UI to reflow naturally based on the screen size, moving from multi-column layouts on tablets to single-column stacks on phones.</p>
+        </div>
+
+        <div class="note-card">
+            <span class="note-title">System Font Stacks</span>
+            <p class="note-body">Use a system font stack like sans-serif to ensure text loads instantly without waiting for a web font to download. This improves the perceived performance and ensures a native feel on Android devices.</p>
+        </div>
+
+        <div class="note-card">
+            <span class="note-title">Active State Feedback</span>
+            <p class="note-body">Implement the :active pseudo-class in CSS to provide immediate visual feedback when a user touches a button. Use a slight background-color change or a transform: scale(0.98) to mimic a physical press.</p>
+        </div>
+
+        <div class="note-card">
+            <span class="note-title">Smooth Scrolling</span>
+            <p class="note-body">Apply scroll-behavior: smooth to the html element. This makes internal page jumps and navigation transitions feel fluid rather than jarring for the user.</p>
+        </div>
+
+        <div class="note-card">
+            <span class="note-title">Image Optimization</span>
+            <p class="note-body">Use the object-fit: cover property for images within fixed containers. This prevents images from stretching or distorting while ensuring they fill their designated space on various screen aspect ratios.</p>
+        </div>
+
+        <div class="note-card">
+            <span class="note-title">Input Type Optimization</span>
+            <p class="note-body">Use specific HTML5 input types like type="number", type="email", or type="tel". This triggers the correct specialized keyboard layout on Android, making data entry significantly faster.</p>
+        </div>
+
+        <div class="note-card">
+            <span class="note-title">CSS Variables for Themes</span>
+            <p class="note-body">Define a :root color palette using CSS variables. This makes it easy to maintain consistency across the site and allows for quick adjustments to primary, secondary, and accent colors.</p>
+        </div>
+
+        <div class="note-card">
+            <span class="note-title">Vanilla JS Event Listeners</span>
+            <p class="note-body">Use 'touchstart' and 'touchend' event listeners in JavaScript for high-performance interaction handling on mobile, or stick to 'click' for broad compatibility while ensuring no 300ms delay is present.</p>
+        </div>
+
+        <div class="note-card">
+            <span class="note-title">Directory Structure</span>
+            <p class="note-body">Maintain a clean hierarchy for GitHub Pages deployment. Keep index.html in the root folder and use a dedicated /css folder for style.css and an /assets folder for images or icons to ensure paths are easily manageable.</p>
+        </div>
+
+        <div class="note-card">
+            <span class="note-title">Media Queries</span>
+            <p class="note-body">Use min-width and max-width media queries to define breakpoints. Focus on a mobile-first approach where the base CSS is for small screens, and styles for larger displays are added within the queries.</p>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>
